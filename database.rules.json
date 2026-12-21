@@ -1,0 +1,12 @@
+{
+  "rules": {
+    "reports": {
+      ".read": "auth != null",
+      "$id": {
+        ".write": "auth != null && (!data.exists() || data.child('uid').val() === auth.uid) && (!newData.exists() || newData.child('uid').val() === auth.uid)",
+        ".validate": "newData.hasChildren(['judul','jenis','kecamatan','tanggal','tingkat','lat','lng','uid'])"
+      }
+    },
+    "users": { "$uid": { ".read": "auth.uid === $uid", ".write": "auth.uid === $uid" } }
+  }
+}
